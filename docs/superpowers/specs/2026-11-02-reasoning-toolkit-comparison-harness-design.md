@@ -328,14 +328,14 @@ The locked toolset — not the prose — is what guarantees "no solver." The pro
 
 ## 7. Remote lane wiring
 
-`.mcp.json` registers reasoning.services as an HTTP MCP server with
-`Authorization: Bearer ${REASONING_SERVICES_TOKEN}` and base URL `${REASONING_SERVICES_URL}`.
-Tool names observed in the Trace Ledger: `seed/generate/score/aggregate/refine` and
-`entails/check_consistency/fol_prove`.
-
-**Assumption / open item (A1)**: the exact endpoint URL and auth are not in the ledger. The `local`
-and `subagent` lanes need none of this, so the slice is fully buildable and testable without it.
-The remote lane is wired last; until then it records `unavailable` and the harness proceeds.
+**Resolved (2026-11-26).** The reasoning.services engines are **managed claude.ai connectors**
+(`Formal_Logic`, `Graph_of_Thought`, `Context_Switcher`, `Decision_Matrix`,
+`Iterative_Refinement`, `Reflection`, `Structured_Reflection`), authenticated at the connector
+layer. The `remote` lane therefore calls their tools directly — `mcp__Formal_Logic__entails`,
+`mcp__Formal_Logic__fol_prove`, `mcp__Graph_of_Thought__seed`, … — named per engine in
+`reasoning-config.json`. **No token, URL, or bespoke HTTP server lives in the plugin**; the trial
+key is managed in the user's claude.ai connector settings and never touches the repo. If a
+connector is not connected to the session, the lane records `unavailable` and the harness proceeds.
 
 ---
 
@@ -447,8 +447,9 @@ unverified and not dependencies; any future adoption is verified case-by-case fi
 
 ## 13. Open questions / assumptions
 
-- **A1 (remote endpoint)**: reasoning.services URL + auth needed only for the `remote` lane; slice is
-  testable without it. *Need from GT when wiring remote.*
+- **A1 (remote endpoint)**: RESOLVED (2026-11-26) — the reasoning.services engines are managed
+  claude.ai connectors; the `remote` lane calls their `mcp__*` tools directly, no token/URL in the
+  plugin. See §7.
 - **A2 (the 5 you have)**: assumed accessible = `graph-of-thought`, `formal-logic`,
   `sequential-thinking`, `free-will`, `iterative-refinement`; denied = the other five. Only the first
   two matter this slice. *Correct if wrong.*

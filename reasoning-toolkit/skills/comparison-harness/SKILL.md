@@ -25,7 +25,11 @@ scorekeeper is code, not an LLM.
      tell it to WRITE its JSON to `runs/<problem_id>/subagent.json`. The critic is
      tool-locked (no solver, no MCP, no Bash) — this is what makes its verdict a real
      measurement. Never hand it the oracle's answer or a gold file.
-   - A lane with no token/endpoint is skipped; record `{"verdict": "unavailable"}`.
+   - `remote`: call the managed reasoning.services connector tool named in
+     `reasoning-config.json` (e.g. `mcp__Formal_Logic__entails`) and write its result
+     to `runs/<problem_id>/remote.json`. No token lives in the plugin — the connector
+     carries its own auth. If the connector is not connected to the session, skip the
+     lane and record `{"verdict": "unavailable"}`.
 
 4. **Score with code.** Run:
    `python scripts/harness.py <engine> runs/<problem_id>/problem.json runs/<problem_id>/`

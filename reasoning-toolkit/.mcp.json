@@ -17,11 +17,6 @@
         "PYTHONPATH": "${CLAUDE_PLUGIN_ROOT}/servers",
         "REASONING_LEDGER_DB": "${CLAUDE_PLUGIN_DATA}/ledger.db"
       }
-    },
-    "reasoning_remote": {
-      "type": "http",
-      "url": "${REASONING_SERVICES_URL}",
-      "headers": { "Authorization": "Bearer ${REASONING_SERVICES_TOKEN}" }
     }
   }
 }

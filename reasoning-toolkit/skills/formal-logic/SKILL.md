@@ -31,7 +31,9 @@ exactly this encoding. Do not silently re-encode per lane.
   `entails`/`check_consistency` this is the Measured oracle (Z3 is complete there).
 - `subagent` — dispatch the `formal-logic-critic` agent (see comparison-harness). It
   reasons without a solver; its agreement with `local` is the headline number.
-- `remote` — the reasoning.services tool, only if `REASONING_SERVICES_TOKEN` is set;
-  otherwise it is skipped and recorded `unavailable`.
+- `remote` — the reasoning.services engine as a **managed claude.ai connector**:
+  call `mcp__Formal_Logic__entails` / `mcp__Formal_Logic__fol_prove` directly (no token
+  in the plugin — the connector carries its own auth). If the connector isn't connected
+  to the session, the lane is skipped and recorded `unavailable`.
 
 Hand the lane outputs to the comparison-harness skill, which records and scores them.
