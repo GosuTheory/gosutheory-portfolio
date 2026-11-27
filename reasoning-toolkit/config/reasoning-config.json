@@ -1,0 +1,33 @@
+{
+  "formal-logic": {
+    "lanes": ["local", "subagent", "remote"],
+    "oracle": "local",
+    "subagent": { "agent": "formal-logic-critic" },
+    "remote": {
+      "enabled_when": "connector",
+      "connector": "Formal_Logic",
+      "tools": {
+        "entails": "mcp__Formal_Logic__entails",
+        "fol_prove": "mcp__Formal_Logic__fol_prove",
+        "check_consistency": "mcp__Formal_Logic__check_consistency"
+      }
+    }
+  },
+  "graph-of-thought": {
+    "lanes": ["local", "subagent", "remote"],
+    "oracle": null,
+    "rule_adherence_oracle": "local",
+    "subagent": { "agent": "graph-of-thought-critic" },
+    "remote": {
+      "enabled_when": "connector",
+      "connector": "Graph_of_Thought",
+      "tools": {
+        "seed": "mcp__Graph_of_Thought__seed",
+        "generate": "mcp__Graph_of_Thought__generate",
+        "score": "mcp__Graph_of_Thought__score",
+        "aggregate": "mcp__Graph_of_Thought__aggregate",
+        "refine": "mcp__Graph_of_Thought__refine"
+      }
+    }
+  }
+}
